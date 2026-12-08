@@ -1,0 +1,98 @@
+# Backend EMS: MQTT broker -> Telegraf -> PostgreSQL -> Grafana + Dashboard web + Google Sheets
+# Jalankan: docker compose up -d --build
+# Kata sandi dibaca dari berkas .env (salin dari .env.example). Ganti sebelum dipakai permanen.
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "11883:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ems
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-ganti-password-ini}
+      POSTGRES_DB: ems
+      PG_RO_PASSWORD: ${PG_RO_PASSWORD:-ganti-password-baca}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    # Hapus tanda # di bawah bila ingin membuka database dari DBeaver di laptop yang sama:
+    # ports:
+    #   - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ems -d ems"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  telegraf:
+    image: telegraf
+    environment:
+      PG_PASSWORD: ${PG_PASSWORD:-ganti-password-ini}
+    volumes:
+      - ./telegraf.conf:/etc/telegraf/telegraf.conf:ro
+    depends_on:
+      mosquitto:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "8080:8080"
+    environment:
+      PG_HOST: postgres
+      PG_DB: ems
+      PG_USER: ems_ro
+      PG_PASSWORD: ${PG_RO_PASSWORD:-ganti-password-baca}
+      DASH_USER: ${DASH_USER:-}
+      DASH_PASS: ${DASH_PASS:-}
+      SHEET_URL: ${SHEET_URL:-}
+      TEMP_TARGET: "22"
+      TEMP_WARN: "2"
+      TEMP_CRIT: "3"
+      RH_MIN: "40"
+      RH_MAX: "60"
+    volumes:
+      - ./dashboard/points.json:/app/points.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  sheets-logger:
+    build: ./sheets_logger
+    environment:
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+      SHEETS_WEBHOOK_URL: ${SHEETS_WEBHOOK_URL:-}
+      SHEETS_SECRET: ${SHEETS_SECRET:-}
+    volumes:
+      - sheets_logger_data:/data
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+
+volumes:
+  mosquitto_data:
+  postgres_data:
+  grafana_data:
+  sheets_logger_data:

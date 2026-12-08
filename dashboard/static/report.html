@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekap Bulanan Kondisi Lingkungan</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/report.css">
+</head>
+<body>
+<div class="wrap rep-wrap">
+  <header class="rep-bar noprint">
+    <div>
+      <a class="back" href="/">&larr; Kembali ke dashboard</a>
+      <h1>Rekap bulanan kondisi lingkungan</h1>
+    </div>
+    <div class="rep-tools">
+      <div class="pick">
+        <label>Ruang dan alat acuan <select id="r-device"></select></label>
+        <label>Bulan <input type="month" id="r-month" min="2020-01"></label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="r-print">Cetak atau simpan PDF</button>
+        <button type="button" class="btn" id="r-csv">Unduh CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <p class="notice error noprint" id="r-error" role="alert" hidden></p>
+
+  <p class="simband" id="r-sim" role="note" hidden>DATA SIMULASI &ndash; bukan hasil pengukuran, tidak untuk rekaman resmi.</p>
+
+  <article class="sheet" id="sheet" aria-label="Lembar catatan kondisi lingkungan">
+    <table class="frame">
+      <tr>
+        <td class="org"><img id="f-logo" src="/static/logo-bsn.png" alt="Badan Standardisasi Nasional"></td>
+        <td class="ttl"><strong id="f-judul"></strong><em id="f-judul-en"></em></td>
+        <td class="doc">
+          <dl>
+            <div><dt>No. Dok</dt><dd id="f-nodok"></dd></div>
+            <div><dt>Edisi/Revisi</dt><dd id="f-edisi"></dd></div>
+            <div><dt>Tgl. Terbit</dt><dd id="f-terbit"></dd></div>
+            <div><dt>Halaman</dt><dd>1 of 1</dd></div>
+          </dl>
+        </td>
+      </tr>
+    </table>
+
+    <dl class="info">
+      <div><dt>Ruang Kalibrasi <i>/ Calibration Room</i></dt><dd id="i-ruang"></dd></div>
+      <div><dt>Termohigrometer <i>/ Thermohygrometer</i> (Merk/No Seri)</dt><dd id="i-alat"></dd></div>
+      <div><dt>Bulan <i>/ Month</i></dt><dd id="i-bulan"></dd></div>
+    </dl>
+
+    <table class="rec" id="rec">
+      <thead>
+        <tr>
+          <th rowspan="3" class="tgl">Tanggal<br><i>Date</i></th>
+          <th colspan="6">Kondisi Lingkungan <i>Environmental Condition</i></th>
+        </tr>
+        <tr>
+          <th colspan="3">Suhu/<i>Temperature</i> (&deg;C)</th>
+          <th colspan="3">Kelembapan Relatif/<i>Relative Humidity</i> (%RH)</th>
+        </tr>
+        <tr>
+          <th>Pagi<br><i>Morning</i></th><th>Siang<br><i>Noon</i></th><th>Sore<br><i>Afternoon</i></th>
+          <th>Pagi<br><i>Morning</i></th><th>Siang<br><i>Noon</i></th><th>Sore<br><i>Afternoon</i></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot></tfoot>
+    </table>
+
+    <div class="foot">
+    <div class="notes">
+      <p id="n-complete"></p>
+      <p id="n-source"></p>
+      <p id="n-status" class="status"></p>
+    </div>
+
+    <div class="sign">
+      <p>Pelaksana / <i>Operator</i></p>
+      <div class="sign-space"></div>
+      <p class="sign-name" id="f-pelaksana"></p>
+    </div>
+    </div>
+  </article>
+</div>
+<script src="/static/report.js"></script>
+</body>
+</html>

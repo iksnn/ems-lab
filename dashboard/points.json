@@ -1,0 +1,69 @@
+{
+  "form": {
+    "judul": "Catatan Kondisi Lingkungan",
+    "judul_en": "Records of Environmental Condition",
+    "organisasi": "Badan Standardisasi Nasional",
+    "no_dok": "PR01/6.3-001",
+    "edisi": "11/01",
+    "tgl_terbit": "29/08/2025",
+    "pelaksana": "Brillyana Githanadi",
+    "status_dokumen": "Draf dari sistem monitoring (prototipe). Belum disahkan sebagai rekaman resmi."
+  },
+  "points": [
+    {
+      "device_id": "ems-01",
+      "ruang": "2.49",
+      "nama_singkat": "Testo 608-H1",
+      "termohigrometer": "Hygrometer Testo/608-H1/45157551",
+      "resolusi": {
+        "suhu": 1,
+        "rh": 0
+      },
+      "sumber": "sensor"
+    },
+    {
+      "device_id": "ems-02",
+      "ruang": "2.49A",
+      "nama_singkat": "Extech 445702 (0418)",
+      "termohigrometer": "Hygro Thermometer Clock Extech Instrument/445702/0418",
+      "resolusi": {
+        "suhu": 1,
+        "rh": 0
+      },
+      "sumber": "sensor"
+    },
+    {
+      "device_id": "ems-03",
+      "ruang": "2.48",
+      "nama_singkat": "Clock 445702 (0115)",
+      "termohigrometer": "Hygro Thermometer Clock Instrument/445702/0115/TF02",
+      "resolusi": {
+        "suhu": 1,
+        "rh": 0
+      },
+      "sumber": "sensor"
+    },
+    {
+      "device_id": "ems-04",
+      "ruang": "2.50",
+      "nama_singkat": "SANFIX TH-303",
+      "termohigrometer": "Thermo-Hygrometer SANFIX/TH-303/TF02",
+      "resolusi": {
+        "suhu": 1,
+        "rh": 0
+      },
+      "sumber": "sensor"
+    },
+    {
+      "device_id": "ems-05",
+      "ruang": "2.50 A",
+      "nama_singkat": "HOBO MX1101",
+      "termohigrometer": "Onset HOBO MX temp/RH logger/MX1101/21589917",
+      "resolusi": {
+        "suhu": 1,
+        "rh": 0
+      },
+      "sumber": "sensor"
+    }
+  ]
+}

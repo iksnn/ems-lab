@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lingkungan Lab Waktu dan Frekuensi</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="wrap" id="app">
+  <header class="top">
+    <div>
+      <p class="org">Direktorat SNSU Termoelektrik dan Kimia, BSN</p>
+      <h1>Lingkungan Laboratorium Waktu dan Frekuensi</h1>
+    </div>
+    <div class="meta">
+      <a class="btn" href="/report" data-report>Rekap bulanan</a>
+      <p class="updated" id="updated" aria-live="polite">Memuat data…</p>
+    </div>
+  </header>
+
+  <p class="notice demo" id="demo" hidden>Mode demo: seluruh data di halaman ini adalah simulasi, bukan hasil pengukuran.</p>
+  <p class="notice error" id="error" role="alert" hidden></p>
+
+  <main>
+    <section class="rooms" id="rooms" aria-labelledby="rooms-title" hidden>
+      <div class="rooms-head">
+        <h2 id="rooms-title">Semua ruangan</h2>
+        <p class="rooms-sum" id="rooms-sum" aria-live="polite"></p>
+      </div>
+      <div class="room-grid" id="room-grid"></div>
+    </section>
+
+    <section class="readouts" aria-label="Kondisi saat ini">
+      <article class="panel readout" id="rd-temp">
+        <header><h2>Suhu</h2><span id="chip-temp"></span></header>
+        <div class="gauge-wrap" id="gauge-temp">
+          <div class="gauge-center">
+            <p class="val"><span class="n" id="val-temp">–</span><span class="unit">°C</span></p>
+          </div>
+        </div>
+        <p class="hint" id="hint-temp"></p>
+        <p class="ref" id="ref-temp"></p>
+      </article>
+
+      <article class="panel readout" id="rd-rh">
+        <header><h2>Kelembapan</h2><span id="chip-rh"></span></header>
+        <div class="gauge-wrap" id="gauge-rh">
+          <div class="gauge-center">
+            <p class="val"><span class="n" id="val-rh">–</span><span class="unit">%RH</span></p>
+          </div>
+        </div>
+        <p class="hint" id="hint-rh"></p>
+        <p class="ref" id="ref-rh"></p>
+      </article>
+
+      <article class="panel device" id="rd-dev">
+        <header><h2>Perangkat</h2><span id="chip-dev"></span></header>
+        <p class="dev-name" id="dev-name">–</p>
+        <dl>
+          <div><dt>Ruang</dt><dd id="dev-room">–</dd></div>
+          <div><dt>Alat acuan</dt><dd id="dev-ref">–</dd></div>
+          <div><dt>Lokasi</dt><dd id="dev-loc">–</dd></div>
+          <div><dt>Data terakhir</dt><dd id="dev-last">–</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="rangebar" aria-label="Rentang waktu grafik">
+      <span id="range-label">Rentang grafik</span>
+      <div class="seg" role="group" aria-labelledby="range-label">
+        <button type="button" data-range="1h" aria-pressed="false">1 jam</button>
+        <button type="button" data-range="6h" aria-pressed="true">6 jam</button>
+        <button type="button" data-range="24h" aria-pressed="false">24 jam</button>
+        <button type="button" data-range="7d" aria-pressed="false">7 hari</button>
+      </div>
+    </section>
+
+    <section class="charts" id="charts">
+      <figure class="panel chartbox">
+        <figcaption><h2>Suhu</h2><span class="sub">°C, rata-rata per jendela waktu</span></figcaption>
+        <div class="chart" id="chart-temp" tabindex="0" role="img"></div>
+      </figure>
+      <figure class="panel chartbox">
+        <figcaption><h2>Kelembapan</h2><span class="sub">%RH, rata-rata per jendela waktu</span></figcaption>
+        <div class="chart" id="chart-rh" tabindex="0" role="img"></div>
+      </figure>
+    </section>
+
+    <details class="panel tableview">
+      <summary>Lihat data grafik sebagai tabel</summary>
+      <div class="scroll">
+        <table id="tbl-series">
+          <thead><tr><th>Waktu (WIB)</th><th>Suhu (°C)</th><th>Kelembapan (%RH)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+
+    <section class="panel log">
+      <div class="loghead">
+        <div>
+          <h2>Rekaman terjadwal</h2>
+          <p class="sub" id="log-sub">Rata-rata beberapa pembacaan, dicatat otomatis tiga kali sehari.</p>
+        </div>
+        <div class="actions">
+          <button type="button" id="csv" class="btn">Unduh CSV</button>
+          <a id="sheet" class="btn" href="#" target="_blank" rel="noopener" hidden>Buka Google Sheet</a>
+        </div>
+      </div>
+      <div class="scroll">
+        <table id="tbl-log">
+          <thead id="log-head"></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+    <footer>Halaman diperbarui otomatis tiap 15 detik.</footer>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
